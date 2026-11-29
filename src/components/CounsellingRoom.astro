@@ -1,18 +1,6 @@
 ---
-import { Image, getImage } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import scallopPattern from '../assets/counselling-room/scallop-pattern.png';
-// Stock placeholder photos — not Ben's actual room. Not his copyright either;
-// see the credit line rendered below the grid. Replace each with a real room
-// photo (and drop the credit line) once they exist.
-import gallery1 from '../assets/counselling-room/gallery-1.png';
-import gallery2 from '../assets/counselling-room/gallery-2.png';
-import gallery3 from '../assets/counselling-room/gallery-3.png';
-
-const placeholders = [
-	{ src: gallery1, label: 'Session room, wide view', width: 640, height: 309 },
-	{ src: gallery2, label: 'Seating close-up', width: 480, height: 606 },
-	{ src: gallery3, label: 'Window / natural light', width: 480, height: 640 },
-];
 
 // Rendered as a tiled CSS background (the source art is a seamless pattern),
 // so it's optimized to a small tile size via getImage() rather than
@@ -23,29 +11,23 @@ const scallopPatternTile = await getImage({ src: scallopPattern, width: 280 });
 <section class="counselling-room">
 	<div class="counselling-room-bg" style={`background-image: url(${scallopPatternTile.src})`}></div>
 	<div class="wrap">
-		<h2>Where we meet</h2>
-		<p class="counselling-room-intro">
-			The counselling room is a warm and welcoming place, intended to be your sanctuary away from the
-			world.
-		</p>
-		<div class="gallery-grid">
-			{
-				placeholders.map((photo, i) => (
-					<div class={`gallery-item ${i === 0 ? 'gallery-item-wide' : ''}`} style={`aspect-ratio: ${photo.width} / ${photo.height}`}>
-						<Image
-							src={photo.src}
-							alt={`Placeholder — ${photo.label}`}
-							width={photo.width}
-							height={photo.height}
-						/>
-					</div>
-				))
-			}
+		<div class="counselling-room-grid">
+			<div class="counselling-room-text">
+				<span class="room-status-pill">Room opening February</span>
+				<h2>Where we meet</h2>
+				<p class="counselling-room-intro">
+					Right now, all sessions are via telehealth — video or phone — so we can work together
+					wherever you are. I'm setting up a counselling room and expect to offer in-person
+					sessions from February.
+				</p>
+			</div>
+			<div class="counselling-room-cta">
+				<a class="video-call-cta-btn" href="/#contact" data-goatcounter-click="counselling-room-video-call"
+					>Book an intro call <span aria-hidden="true">→</span></a
+				>
+				<p class="video-call-note">A free online phone call to ask questions</p>
+			</div>
 		</div>
-		<p class="gallery-credit">
-			Placeholder photos only, not of Ben's actual practice — courtesy of Andrea Szasz, Psychotherapist
-			in Bondi Junction, Sydney, Australia.
-		</p>
 	</div>
 </section>
 
@@ -72,6 +54,24 @@ const scallopPatternTile = await getImage({ src: scallopPattern, width: 280 });
 		z-index: 1;
 	}
 
+	.counselling-room-grid {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		align-items: center;
+		gap: var(--space-10);
+	}
+
+	.room-status-pill {
+		display: inline-block;
+		font-family: var(--font-mono);
+		font-size: var(--fs-caption);
+		letter-spacing: var(--ls-wide-label);
+		text-transform: uppercase;
+		color: var(--color-accent);
+		font-weight: var(--fw-medium);
+		margin-bottom: var(--space-4);
+	}
+
 	.counselling-room h2 {
 		font-size: var(--fs-display);
 		line-height: var(--lh-article-title);
@@ -85,44 +85,54 @@ const scallopPatternTile = await getImage({ src: scallopPattern, width: 280 });
 		font-size: var(--fs-prose-body);
 		color: var(--color-text-secondary);
 		max-width: 560px;
-		margin: 0 0 var(--space-10);
+		margin: 0;
 	}
 
-	.gallery-grid {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: var(--space-6);
+	.counselling-room-cta {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		gap: var(--space-3);
 	}
 
-	.gallery-item {
-		overflow: hidden;
-		background: var(--color-bg-card);
-		border: var(--border-hairline) dashed var(--color-border);
-		border-radius: var(--radius-card);
+	.video-call-cta-btn {
+		display: inline-block;
+		font-family: var(--font-mono);
+		font-size: var(--fs-caption);
+		letter-spacing: var(--ls-label);
+		text-transform: uppercase;
+		text-decoration: none;
+		color: var(--color-accent-solid);
+		background: transparent;
+		border: var(--border-hairline) solid var(--color-accent-solid);
+		padding: calc(var(--space-4) - var(--border-hairline)) calc(var(--space-9) - var(--border-hairline));
+		border-radius: var(--radius-sm);
+		transition:
+			background 0.15s ease,
+			color 0.15s ease;
 	}
 
-	.gallery-item-wide {
-		grid-column: 1 / -1;
+	.video-call-cta-btn:hover {
+		background: var(--color-accent-solid);
+		color: var(--color-on-accent);
 	}
 
-	.gallery-item :global(img) {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		display: block;
-	}
-
-	.gallery-credit {
+	.video-call-note {
 		font-family: var(--font-mono);
 		font-size: var(--fs-caption);
 		color: var(--color-text-muted);
-		text-align: center;
-		margin: var(--space-6) 0 0;
+		margin: 0;
 	}
 
-	@media (max-width: 600px) {
-		.gallery-grid {
+	@media (max-width: 720px) {
+		.counselling-room-grid {
 			grid-template-columns: 1fr;
+		}
+
+		.counselling-room-cta {
+			align-items: flex-start;
+			text-align: left;
 		}
 	}
 </style>

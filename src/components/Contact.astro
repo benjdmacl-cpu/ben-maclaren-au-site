@@ -28,14 +28,13 @@ const BOOKING_URL = 'https://www.halaxy.com/book/benjamin-maclaren/counsellor/17
 					deciding anything.
 				</p>
 				<a
-					class="btn-outline"
+					class="btn-primary"
 					href={BOOKING_URL}
 					target="_blank"
 					rel="noopener noreferrer"
 					data-goatcounter-click="contact-book">Book an intro call</a
 				>
 				<p class="contact-tertiary" id="contact-tertiary"></p>
-				<p class="faq-pointer">Got a question first? <a href="#faq">Check the FAQ</a>.</p>
 			</div>
 
 			<div class="contact-form-col">
@@ -146,27 +145,25 @@ const BOOKING_URL = 'https://www.halaxy.com/book/benjamin-maclaren/counsellor/17
 		margin: 0 0 var(--space-4);
 	}
 
-	.btn-outline {
+	.btn-primary {
 		display: inline-block;
 		font-family: var(--font-mono);
 		font-size: var(--fs-caption);
 		letter-spacing: var(--ls-label);
 		text-transform: uppercase;
 		text-decoration: none;
-		color: var(--color-accent-solid);
-		background: transparent;
+		color: var(--color-on-accent);
+		background: var(--color-accent-solid);
 		border: var(--border-hairline) solid var(--color-accent-solid);
-		padding: calc(var(--space-4) - var(--border-hairline)) calc(var(--space-7-5) - var(--border-hairline));
+		padding: var(--space-4) var(--space-7-5);
 		border-radius: var(--radius-sm);
-		transition:
-			background 0.15s ease,
-			color 0.15s ease;
+		transition: background 0.15s ease;
 		margin: var(--space-2) 0 var(--space-8);
 	}
 
-	.btn-outline:hover {
-		background: var(--color-accent-solid);
-		color: var(--color-on-accent);
+	.btn-primary:hover {
+		background: var(--color-accent);
+		border-color: var(--color-accent);
 	}
 
 	.contact-tertiary {
@@ -182,21 +179,6 @@ const BOOKING_URL = 'https://www.halaxy.com/book/benjamin-maclaren/counsellor/17
 	}
 
 	.contact-tertiary :global(a:hover) {
-		color: var(--color-accent);
-	}
-
-	.faq-pointer {
-		font-size: var(--fs-caption);
-		color: var(--color-text-muted);
-		margin: 0;
-	}
-
-	.faq-pointer a {
-		color: var(--color-accent-link);
-		text-decoration: underline;
-	}
-
-	.faq-pointer a:hover {
 		color: var(--color-accent);
 	}
 

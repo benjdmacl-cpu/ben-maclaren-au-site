@@ -1,5 +1,5 @@
 ---
 question: 'Do you do therapy through telehealth or phone?'
-answer: "Yes I do, if being in person is a struggle; whether that's because it might not feel safe, travel is hard or you're far away, we can use the magic of technology to have our sessions online."
+answer: "At the moment, all sessions are via telehealth — video or phone — so we can work together wherever you are. I'm setting up a counselling room and expect to offer in-person sessions from February."
 order: 5
 ---

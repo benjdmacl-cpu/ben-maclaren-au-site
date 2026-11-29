@@ -1,9 +1,6 @@
 ---
 import Contact from '../components/Contact.astro';
-// CounsellingRoom (Where we meet) hidden for now — reactivate later by
-// restoring the import and usage below. The component and content are
-// untouched; waiting until there's an actual room to show.
-// import CounsellingRoom from '../components/CounsellingRoom.astro';
+import CounsellingRoom from '../components/CounsellingRoom.astro';
 // Events hidden for now — reactivate later by restoring the import
 // and usage below. The Events component and content are untouched.
 // import Events from '../components/Events.astro';
@@ -29,11 +26,11 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 <Layout title={SITE_TITLE} description={SITE_DESCRIPTION} navOverlay>
 	<Hero />
-	<Meet />
 	<WhyYoureHere />
+	<Meet />
 	<NeuroAffirming />
 	<!-- <Events /> -->
-	<!-- <CounsellingRoom /> -->
+	<CounsellingRoom />
 	<!-- <JournalPicks /> -->
 	<!-- <PlaceholderSection
 		title="Duis aute irure dolor in reprehenderit"
@@ -42,6 +39,6 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	/> -->
 	<!-- <ClearStructure /> -->
 	<!-- <JournalTeaser /> -->
-	<Contact />
 	<Faq />
+	<Contact />
 </Layout>
