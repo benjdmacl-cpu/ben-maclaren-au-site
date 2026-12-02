@@ -1,6 +1,9 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import { WORKSHOPS } from '../../lib/workshops-data';
+import customWorkshopsImage from '../../assets/workshops/custom-workshops.png';
+import neurodiversityWorkplaceImage from '../../assets/workshops/neurodiversity-workplace.png';
 ---
 
 <Layout
@@ -14,10 +17,30 @@ import { WORKSHOPS } from '../../lib/workshops-data';
 			<h1>Creating healthier communities and institutions</h1>
 
 			{
-				WORKSHOPS.map((workshop) => (
-					<div class="workshops-row">
+				WORKSHOPS.filter((workshop) => !workshop.hidden).map((workshop) => (
+					<div class={`workshops-row ${workshop.slug === 'custom-workshops' ? 'workshops-row-callout' : ''}`}>
 						<a class="workshops-row-media" href={`/workshops/${workshop.slug}`} aria-hidden="true" tabindex="-1">
-							<span class="workshops-row-media-label">Image placeholder</span>
+							{workshop.slug === 'neurodivergence-and-inclusion-in-the-workplace' ? (
+								<Image
+									class="workshops-row-media-image-small"
+									src={neurodiversityWorkplaceImage}
+									alt=""
+									width={440}
+									height={330}
+									fit="contain"
+								/>
+							) : workshop.slug === 'custom-workshops' ? (
+								<Image
+									class="workshops-row-media-image-small"
+									src={customWorkshopsImage}
+									alt=""
+									width={640}
+									height={480}
+									fit="cover"
+								/>
+							) : (
+								<span class="workshops-row-media-label">Image placeholder</span>
+							)}
 						</a>
 						<div class="workshops-row-content">
 							<a class="workshops-row-title" href={`/workshops/${workshop.slug}`}>
@@ -25,6 +48,11 @@ import { WORKSHOPS } from '../../lib/workshops-data';
 							</a>
 							<p class="workshops-row-audience">{workshop.audience.join(' · ')}</p>
 							<p class="workshops-row-intro">{workshop.intro}</p>
+							{workshop.slug === 'custom-workshops' && (
+								<a class="workshops-row-cta" href="/#contact" data-goatcounter-click="workshops-custom-get-in-touch">
+									Get in touch <span aria-hidden="true">→</span>
+								</a>
+							)}
 						</div>
 					</div>
 				))
@@ -62,7 +90,7 @@ import { WORKSHOPS } from '../../lib/workshops-data';
 		font-size: var(--fs-hero);
 		line-height: var(--lh-hero);
 		font-weight: var(--fw-medium);
-		max-width: 760px;
+		max-width: 960px;
 		margin-bottom: var(--space-15);
 		padding-bottom: var(--space-13);
 		border-bottom: var(--border-hairline) solid var(--color-border);
@@ -73,7 +101,7 @@ import { WORKSHOPS } from '../../lib/workshops-data';
 		align-items: center;
 		gap: var(--space-10);
 		max-width: 960px;
-		padding: var(--space-13) 0;
+		padding: var(--space-7) 0;
 		border-top: var(--border-hairline) solid var(--color-border);
 	}
 
@@ -86,15 +114,45 @@ import { WORKSHOPS } from '../../lib/workshops-data';
 		padding-bottom: 0;
 	}
 
+	.workshops-row-callout {
+		border: 1.5px solid var(--ink-soft);
+		border-top: none;
+		border-radius: 20px;
+		padding: 0;
+		margin-top: var(--space-15);
+		overflow: hidden;
+		align-items: stretch;
+		gap: 0;
+	}
+
+	.workshops-row-callout .workshops-row-media {
+		border: none;
+		border-radius: 0;
+		aspect-ratio: auto;
+		align-self: stretch;
+		height: auto;
+	}
+
+	.workshops-row-callout .workshops-row-media-image-small {
+		padding: 0;
+		object-fit: cover;
+	}
+
+	.workshops-row-callout .workshops-row-content {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		padding: var(--space-8) var(--space-10);
+	}
+
 	.workshops-row-media {
 		flex: 0 0 auto;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: 280px;
+		width: 440px;
 		aspect-ratio: 4 / 3;
 		text-align: center;
-		background: var(--color-bg-card);
 		border: var(--border-hairline) dashed var(--color-border);
 		border-radius: var(--radius-card);
 	}
@@ -104,6 +162,13 @@ import { WORKSHOPS } from '../../lib/workshops-data';
 		font-size: var(--fs-caption);
 		color: var(--color-text-muted);
 		padding: var(--space-4);
+	}
+
+	.workshops-row-media-image-small {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		padding: var(--space-6);
 	}
 
 	.workshops-row-content {
@@ -139,6 +204,28 @@ import { WORKSHOPS } from '../../lib/workshops-data';
 		font-size: var(--fs-prose-body);
 		color: var(--color-text-secondary);
 		margin: 0;
+	}
+
+	.workshops-row-cta {
+		display: inline-block;
+		align-self: flex-start;
+		font-family: var(--font-mono);
+		font-size: var(--fs-caption);
+		letter-spacing: var(--ls-label);
+		text-transform: uppercase;
+		text-decoration: none;
+		color: var(--color-on-accent);
+		background: var(--color-accent-solid);
+		border: var(--border-hairline) solid var(--color-accent-solid);
+		padding: var(--space-3) var(--space-6);
+		border-radius: var(--radius-sm);
+		transition: background 0.15s ease;
+		margin-top: var(--space-6);
+	}
+
+	.workshops-row-cta:hover {
+		background: var(--color-accent);
+		border-color: var(--color-accent);
 	}
 
 	@media (max-width: 720px) {

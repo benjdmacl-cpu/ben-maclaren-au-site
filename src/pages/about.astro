@@ -151,6 +151,15 @@ const tropicalFloralTile = await getImage({ src: tropicalFloral, width: 360 });
 </Layout>
 
 <style>
+	/* Fun, page-scoped cursor — only loaded on this page since Astro only
+	   ships a page's <style> on that page, so it never leaks elsewhere. */
+	:global(body) {
+		cursor:
+			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ctext x='16' y='26' font-size='26' text-anchor='middle'%3E%F0%9F%A6%95%3C/text%3E%3C/svg%3E")
+				16 16,
+			auto;
+	}
+
 	.about-page {
 		position: relative;
 		padding: var(--space-15) 0 var(--space-27-5);

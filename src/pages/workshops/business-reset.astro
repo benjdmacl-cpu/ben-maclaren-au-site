@@ -1,0 +1,300 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+	title="Business Reset — Ben Maclaren"
+	description="A practical session for business owners who feel like they're reacting rather than leading."
+	noindex
+>
+	<article class="workshop-page">
+		<div class="wrap">
+			<a class="back-link" href="/">← Home</a>
+			<span class="eyebrow">Workshop</span>
+			<h1>Business Reset</h1>
+			<p class="workshop-intro">
+				For business owners who feel like they're just reacting, not leading.
+			</p>
+			<p class="workshop-description">
+				Running a business can turn into constant fire-fighting. Business Reset is a short,
+				practical session to step back from the day-to-day, get clear on what's actually working,
+				and decide what to change — without needing a five-year plan.
+			</p>
+
+			<div class="signup-section">
+				<h2>Sign up</h2>
+				<p class="signup-intro">
+					Leave your name and email and I'll send you a calendar invite with the details.
+				</p>
+
+				<form
+					name="business-reset-signup"
+					method="POST"
+					data-netlify="true"
+					netlify-honeypot="bot-field"
+					id="signup-form"
+				>
+					<input type="hidden" name="form-name" value="business-reset-signup" />
+					<p hidden>
+						<label>Don't fill this out if you're human: <input name="bot-field" /></label>
+					</p>
+
+					<label class="field">
+						<span>Name</span>
+						<input type="text" name="name" autocomplete="name" required />
+					</label>
+
+					<label class="field">
+						<span>Email</span>
+						<input type="email" name="email" autocomplete="email" required />
+					</label>
+
+					<div class="captcha-row">
+						<label class="captcha-field">
+							<span id="captcha-question">— + — =</span>
+							<input
+								type="text"
+								inputmode="numeric"
+								name="captcha"
+								id="captcha-input"
+								autocomplete="off"
+								required
+							/>
+						</label>
+						<button type="submit">Sign up</button>
+					</div>
+				</form>
+
+				<p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+			</div>
+		</div>
+	</article>
+</Layout>
+
+<style>
+	.workshop-page {
+		padding: var(--space-20) 0 var(--space-27-5);
+	}
+
+	.back-link {
+		display: inline-block;
+		font-family: var(--font-mono);
+		font-size: var(--fs-caption);
+		letter-spacing: var(--ls-label);
+		text-transform: uppercase;
+		text-decoration: none;
+		color: var(--color-text-secondary);
+		margin-bottom: var(--space-8);
+	}
+
+	.back-link:hover {
+		color: var(--color-accent);
+	}
+
+	.eyebrow {
+		margin-bottom: var(--space-4);
+		display: block;
+	}
+
+	h1 {
+		font-size: var(--fs-display);
+		line-height: var(--lh-article-title);
+		font-weight: var(--fw-medium);
+		max-width: 640px;
+		margin-bottom: var(--space-4);
+	}
+
+	.workshop-intro {
+		font-family: var(--font-display);
+		font-style: italic;
+		font-size: var(--fs-tagline);
+		color: var(--color-text-secondary);
+		max-width: 640px;
+		margin: 0 0 var(--space-6);
+	}
+
+	.workshop-description {
+		font-size: var(--fs-prose-body);
+		color: var(--color-text-secondary);
+		max-width: 640px;
+		margin: 0;
+	}
+
+	.signup-section {
+		max-width: 460px;
+		margin-top: var(--space-13);
+		padding-top: var(--space-10);
+		border-top: var(--border-hairline) solid var(--color-border);
+	}
+
+	.signup-section h2 {
+		font-size: var(--fs-tagline);
+		font-weight: var(--fw-medium);
+		margin: 0 0 var(--space-4);
+	}
+
+	.signup-intro {
+		font-size: var(--fs-prose-body);
+		color: var(--color-text-secondary);
+		margin: 0 0 var(--space-6);
+	}
+
+	#signup-form {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-4);
+	}
+
+	.field {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-1-5);
+	}
+
+	.field span {
+		font-family: var(--font-mono);
+		font-size: var(--fs-eyebrow);
+		letter-spacing: var(--ls-caps);
+		text-transform: uppercase;
+		color: var(--color-text-muted);
+	}
+
+	.field input {
+		font-family: var(--font-body);
+		font-size: var(--fs-prose-body);
+		color: var(--color-text-primary);
+		background: var(--color-bg-page);
+		border: var(--border-hairline) solid var(--color-accent-link);
+		border-radius: var(--radius-sm);
+		padding: var(--space-3) var(--space-4);
+	}
+
+	.field input:focus {
+		outline: none;
+		border-color: var(--color-accent);
+	}
+
+	.captcha-row {
+		display: flex;
+		align-items: flex-end;
+		flex-wrap: wrap;
+		gap: var(--space-4);
+	}
+
+	.captcha-field {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+		font-family: var(--font-mono);
+		font-size: var(--fs-caption);
+		color: var(--color-text-secondary);
+	}
+
+	.captcha-field input {
+		width: 60px;
+		font-family: var(--font-body);
+		font-size: var(--fs-prose-body);
+		color: var(--color-text-primary);
+		background: var(--color-bg-page);
+		border: var(--border-hairline) solid var(--color-accent-link);
+		border-radius: var(--radius-sm);
+		padding: var(--space-2) var(--space-3);
+		text-align: center;
+	}
+
+	.captcha-field input:focus {
+		outline: none;
+		border-color: var(--color-accent);
+	}
+
+	.captcha-row button {
+		font-family: var(--font-mono);
+		font-size: var(--fs-caption);
+		letter-spacing: var(--ls-label);
+		text-transform: uppercase;
+		color: var(--color-on-accent);
+		background: var(--color-accent-solid);
+		border: none;
+		padding: var(--space-3) var(--space-6);
+		border-radius: var(--radius-sm);
+		cursor: pointer;
+		transition: background 0.15s ease;
+	}
+
+	.captcha-row button:hover {
+		background: var(--color-accent);
+	}
+
+	.form-status {
+		font-family: var(--font-mono);
+		font-size: var(--fs-caption);
+		margin: var(--space-4) 0 0;
+		min-height: 1.2em;
+	}
+
+	.form-status[data-state='success'] {
+		color: var(--color-success);
+	}
+
+	.form-status[data-state='error'] {
+		color: var(--color-accent);
+	}
+</style>
+
+<script>
+	const form = document.getElementById('signup-form');
+	const questionEl = document.getElementById('captcha-question');
+	const captchaInput = document.getElementById('captcha-input');
+	const statusEl = document.getElementById('form-status');
+
+	let expected = 0;
+
+	function newCaptcha() {
+		const a = Math.floor(Math.random() * 8) + 1;
+		const b = Math.floor(Math.random() * 8) + 1;
+		expected = a + b;
+		if (questionEl) questionEl.textContent = `${a} + ${b} =`;
+		if (captchaInput instanceof HTMLInputElement) captchaInput.value = '';
+	}
+
+	newCaptcha();
+
+	if (form instanceof HTMLFormElement && statusEl && captchaInput instanceof HTMLInputElement) {
+		form.addEventListener('submit', async (e) => {
+			e.preventDefault();
+
+			if (Number(captchaInput.value) !== expected) {
+				statusEl.textContent = "That answer doesn't look right — please try again.";
+				statusEl.dataset.state = 'error';
+				newCaptcha();
+				return;
+			}
+
+			const formData = new FormData(form);
+			const body = new URLSearchParams();
+			for (const [key, value] of formData.entries()) {
+				if (key === 'captcha') continue;
+				body.append(key, String(value));
+			}
+
+			try {
+				const response = await fetch('/', {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+					body: body.toString(),
+				});
+
+				if (!response.ok) throw new Error(`Status ${response.status}`);
+
+				statusEl.textContent = "Thanks, you're signed up — keep an eye out for a calendar invite.";
+				statusEl.dataset.state = 'success';
+				form.reset();
+				newCaptcha();
+			} catch {
+				statusEl.textContent = 'Something went wrong signing up — please try again, or email directly.';
+				statusEl.dataset.state = 'error';
+				newCaptcha();
+			}
+		});
+	}
+</script>

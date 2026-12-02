@@ -1,9 +1,11 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import { WORKSHOPS } from '../../lib/workshops-data';
+import comingSoonImage from '../../assets/workshops/coming-soon.png';
 
 export function getStaticPaths() {
-	return WORKSHOPS.map((workshop) => ({
+	return WORKSHOPS.filter((workshop) => !workshop.hidden).map((workshop) => ({
 		params: { slug: workshop.slug },
 		props: { workshop },
 	}));
@@ -24,6 +26,42 @@ const { workshop } = Astro.props;
 			<p class="workshop-audience">{workshop.audience.join(' · ')}</p>
 			<p class="workshop-intro">{workshop.intro}</p>
 			<p class="workshop-description">{workshop.description}</p>
+
+			{
+				workshop.slug === 'neurodivergence-and-inclusion-in-the-workplace' && (
+					<Image class="workshop-coming-soon-image" src={comingSoonImage} alt="Coming soon" width={280} height={210} />
+				)
+			}
+
+			{
+				workshop.agenda && (
+					<div class="workshop-section">
+						<h2>Agenda</h2>
+						<div class="agenda-list">
+							{workshop.agenda.map((item) => (
+								<div class="agenda-item">
+									<span class="agenda-item-day">{item.day}</span>
+									<div class="agenda-item-content">
+										<p class="agenda-item-title">{item.title}</p>
+										<p class="agenda-item-description">{item.description}</p>
+									</div>
+								</div>
+							))}
+						</div>
+					</div>
+				)
+			}
+
+			{
+				workshop.outcomes && (
+					<div class="workshop-section">
+						<h2>Outcomes</h2>
+						<ul class="outcomes-list">
+							{workshop.outcomes.map((outcome) => <li>{outcome}</li>)}
+						</ul>
+					</div>
+				)
+			}
 
 			<a class="workshop-contact-link" href="/#contact" data-goatcounter-click={`workshop-contact-${workshop.slug}`}
 				>Get in touch <span aria-hidden="true">→</span></a
@@ -88,6 +126,91 @@ const { workshop } = Astro.props;
 		color: var(--color-text-secondary);
 		max-width: 640px;
 		margin: 0;
+	}
+
+	.workshop-coming-soon-image {
+		display: block;
+		width: 200px;
+		height: auto;
+		margin-top: var(--space-10);
+	}
+
+	.workshop-section {
+		max-width: 640px;
+		margin-top: var(--space-13);
+		padding-top: var(--space-10);
+		border-top: var(--border-hairline) solid var(--color-border);
+	}
+
+	.workshop-section h2 {
+		font-size: var(--fs-tagline);
+		font-weight: var(--fw-medium);
+		margin: 0 0 var(--space-7);
+	}
+
+	.agenda-list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-6);
+	}
+
+	.agenda-item {
+		display: flex;
+		gap: var(--space-6);
+	}
+
+	.agenda-item-day {
+		flex: 0 0 auto;
+		width: 64px;
+		font-family: var(--font-mono);
+		font-size: var(--fs-caption);
+		letter-spacing: var(--ls-wide-label);
+		text-transform: uppercase;
+		color: var(--color-accent);
+		font-weight: var(--fw-medium);
+		padding-top: var(--space-0-5);
+	}
+
+	.agenda-item-content {
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+
+	.agenda-item-title {
+		font-weight: var(--fw-medium);
+		color: var(--color-text-primary);
+		margin: 0 0 var(--space-2);
+	}
+
+	.agenda-item-description {
+		font-size: var(--fs-prose-body);
+		color: var(--color-text-secondary);
+		margin: 0;
+	}
+
+	.outcomes-list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-4);
+		margin: 0;
+		padding-left: var(--space-6);
+	}
+
+	.outcomes-list li {
+		font-size: var(--fs-prose-body);
+		color: var(--color-text-secondary);
+	}
+
+	@media (max-width: 600px) {
+		.agenda-item {
+			flex-direction: column;
+			gap: var(--space-2);
+		}
+
+		.agenda-item-day {
+			width: auto;
+			padding-top: 0;
+		}
 	}
 
 	.workshop-contact-link {
