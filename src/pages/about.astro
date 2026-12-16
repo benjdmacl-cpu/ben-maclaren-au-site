@@ -15,6 +15,62 @@ import tropicalFloral from '../assets/meet/tropical-floral.png';
 
 const tropicalFloralTile = await getImage({ src: tropicalFloral, width: 360 });
 
+const practicePrinciples = [
+	{
+		title: 'Non-Judgement',
+		body: "Whatever you bring, whether it's hurt, the justice system, mandated therapy, shame or fear of what I'll think, you are valuable because you are you. This space is free of judgement, and I work with you as you are now to build a life from here.",
+	},
+	{
+		title: 'Keep What Works',
+		body: "Not every way of exploring your life will suit you, and that's okay. We find what works for you and the way your life runs, keep it, and learn what you need.",
+	},
+	{
+		title: 'Outcome Focussed',
+		body: "Talking for months doesn't mean much if your day-to-day life doesn't change. We decide how you want life to look different, and we track whether therapy is helping.",
+	},
+	{
+		title: 'Beyond Talk',
+		body: "Talking is only one part of life, and some things don't have words. I use a variety of methods that reach the places words can't.",
+	},
+	{
+		title: 'Sanctuary',
+		body: 'Here you can be your messy self in all the ways you are. This is a safe place to arrive as you are, put things down and take your time.',
+	},
+	{
+		title: 'Challenge Together',
+		body: "Therapy is hard work. We'll find things you love about yourself and old wounds, and we'll question our assumptions and behaviours, even when it's uncomfortable, so you can understand yourself and untangle the messages that warp how you see the world.",
+	},
+];
+
+const approaches = [
+	{
+		title: 'Human Centred Approach',
+		body: "Human-centred counselling means that you have full agency of your life, that whilst as a counsellor I have valuable knowledge and skills, ultimately you are the expert on your own self. I offer empathy, genuineness and non-judgement to support you to grow in your own direction.",
+	},
+	{
+		title: 'Motivational Interviewing',
+		body: "A collaborative way of talking that helps you work through mixed feelings about change. It's useful when part of you wants something different, but another part is stuck.",
+	},
+	{
+		title: 'Gestalt Therapy',
+		body: "Focuses on what's happening for you right now, not just what happened in the past. We explore your thoughts, feelings and body sensations in the present moment to build awareness and choice.",
+	},
+	{
+		title: 'Play And Creative Expression Therapy',
+		body: "Uses play, art, clay, movement and other creative mediums to explore what's hard to put into words. Especially useful when talking alone isn't enough.",
+	},
+	{
+		title: 'Acceptance and Commitment Therapy',
+		body: "Helps you make room for difficult thoughts and feelings while taking action on what matters most to you. It's about living a values-driven life, even when things are hard.",
+	},
+];
+
+const aboutSections = [
+	{ title: 'My practice principles' },
+	{ title: 'What approaches do you use?' },
+	{ title: 'Accreditation & Training' },
+].map((section) => ({ ...section, slug: section.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') }));
+
 // Registration confirmed — "ACA-registered counsellor" is now accurate
 // (previously this used softer "working toward Level 1" wording until
 // registration came through). Membership number also changed to R84574.
@@ -33,6 +89,23 @@ const tropicalFloralTile = await getImage({ src: tropicalFloral, width: 360 });
 				<span class="eyebrow">About</span>
 				<h1>Me, Myself and Ben</h1>
 			</div>
+
+			<nav class="toc" aria-label="Table of contents">
+				{
+					aboutSections.map((section, i) => (
+						<>
+							<a class="toc-link" href={`#${section.slug}`}>
+								{section.title}
+							</a>
+							{i < aboutSections.length - 1 && (
+								<span class="toc-arrow" aria-hidden="true">
+									→
+								</span>
+							)}
+						</>
+					))
+				}
+			</nav>
 
 			<div class="about-body">
 				<div class="about-intro">
@@ -80,28 +153,8 @@ const tropicalFloralTile = await getImage({ src: tropicalFloral, width: 360 });
 					</div>
 				</div>
 
-			<div class="about-section">
-				<h2>What approaches do you use?</h2>
-				<p>
-					My approach centres you as the agent to your own life and myself as fellow traveller
-					with expertise about the mind, body, and spirit.
-				</p>
-				<p>
-					My role is to be your non-judgemental supporter; to create an environment for safe
-					exploration, growth, discovery, and reflection; a sort of sandbox for life, preferably
-					with less grit in the shirt.
-				</p>
-				<ul class="principles-list">
-					<li>
-						<strong>Neuroaffirming:</strong> Many people think and see the world differently from
-						the stock standard norm. Sometimes we might see ourselves as a bit different or fringe;
-						I work with you the way your brain works to build a life that works the way you do.
-					</li>
-				</ul>
-			</div>
-
-			<div class="about-section">
-				<h2>My practice principles</h2>
+			<div class="about-section" id={aboutSections[0].slug}>
+				<h2 class="principles-heading">My practice principles</h2>
 				<p>
 					Our job together is to help you figure out a way of living that is true to who you are and to
 					also figure out what's happening in your life and ways to change.
@@ -111,55 +164,85 @@ const tropicalFloralTile = await getImage({ src: tropicalFloral, width: 360 });
 					also need some certainty, that our effort are going to actually work, counselling is not cheap
 					and asks much of us.
 				</p>
+				<div class="principles-rows">
+					{
+						practicePrinciples.map((principle, i) => (
+							<div class="principles-row">
+								<p class="principles-row-number">{String(i + 1).padStart(2, '0')}</p>
+								<div class="principles-row-text">
+									<p class="principles-row-title">{principle.title}</p>
+									<p class="principles-row-body">{principle.body}</p>
+								</div>
+							</div>
+						))
+					}
+				</div>
+			</div>
+
+			<div class="about-section" id={aboutSections[1].slug}>
+				<h2 class="approaches-heading">What approaches do you use?</h2>
 				<p>
-					My job is to listen to you, to bring in my own experience and expertise when it actually is
-					helpful. To help you figure out what you want to focus on, set goals that actually work and
-					help you get there.
+					My approach centres you as the agent to your own life and myself as fellow traveller
+					with expertise about the mind, body, and spirit.
 				</p>
+				<p>
+					My role is to be your non-judgemental supporter; to create an environment for safe
+					exploration, growth, discovery, and reflection; a sort of sandbox for life.
+				</p>
+				<div class="approaches-rows">
+					{
+						approaches.map((approach, i) => (
+							<div class="approaches-row">
+								<p class="approaches-row-number">{String(i + 1).padStart(2, '0')}</p>
+								<div class="approaches-row-text">
+									<p class="approaches-row-title">{approach.title}</p>
+									<p class="approaches-row-body">{approach.body}</p>
+								</div>
+							</div>
+						))
+					}
+				</div>
 			</div>
 
-			<div class="accreditation">
-				<h2>Accreditation</h2>
-				<ul class="credential-list">
-					<li class="credential-item">
-						<p class="credential-title">ACA-registered counsellor (R84574)</p>
-					</li>
-					<li class="credential-item">
-						<p class="credential-title">University of Canberra</p>
-						<p class="credential-org">Masters of Counselling, Counselling</p>
-						<p class="credential-date">Feb 2025 – Mar 2027</p>
-					</li>
-				</ul>
-			</div>
+			<div class="accreditation" id={aboutSections[2].slug}>
+				<h2 class="accreditation-heading">Accreditation &amp; Training</h2>
 
-			<div class="accreditation">
-				<h2>Training</h2>
-				<ul class="credential-list">
-					<li class="credential-item">
-						<p class="credential-title">Gestalt Play Therapy: Oaklander's Approach for all ages</p>
-						<p class="credential-org">Sydney Centre for Creative Change</p>
-						<p class="credential-date">Issued Sep 2026</p>
-					</li>
-					<li class="credential-item">
-						<p class="credential-title">ACA 2026 Child &amp; Youth Symposium</p>
-						<p class="credential-date">22 Oct 2026</p>
-					</li>
-				</ul>
+				<div class="credential-group">
+					<h3 class="credential-group-title">Accreditation</h3>
+					<ul class="credential-list">
+						<li class="credential-item">
+							<p class="credential-title">ACA-registered counsellor (R84574)</p>
+						</li>
+						<li class="credential-item">
+							<p class="credential-title"
+								>Masters of Counselling, University of Canberra <span class="credential-date-inline">Feb 2025 – Mar 2027</span></p
+							>
+						</li>
+					</ul>
+				</div>
+
+				<div class="credential-group">
+					<h3 class="credential-group-title">Training</h3>
+					<ul class="credential-list">
+						<li class="credential-item">
+							<p class="credential-title"
+								>Gestalt Play Therapy: Oaklander's Approach for all ages, Sydney Centre for Creative
+								Change <span class="credential-date-inline">Issued Sep 2026</span></p
+							>
+						</li>
+						<li class="credential-item">
+							<p class="credential-title"
+								>ACA 2026 Child &amp; Youth Symposium <span class="credential-date-inline">22 Oct 2026</span></p
+							>
+						</li>
+					</ul>
+				</div>
 			</div>
 		</div>
 	</article>
 </Layout>
 
 <style>
-	/* Fun, page-scoped cursor — only loaded on this page since Astro only
-	   ships a page's <style> on that page, so it never leaks elsewhere. */
-	:global(body) {
-		cursor:
-			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ctext x='16' y='26' font-size='26' text-anchor='middle'%3E%F0%9F%A6%95%3C/text%3E%3C/svg%3E")
-				16 16,
-			auto;
-	}
-
 	.about-page {
 		position: relative;
 		padding: var(--space-15) 0 var(--space-27-5);
@@ -208,6 +291,34 @@ const tropicalFloralTile = await getImage({ src: tropicalFloral, width: 360 });
 	.about-head h1 {
 		font-size: var(--fs-display);
 		line-height: var(--lh-article-title);
+	}
+
+	.toc {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-2-5);
+		margin-bottom: var(--space-10);
+		padding-bottom: var(--space-8);
+		border-bottom: var(--border-hairline) solid var(--color-border);
+	}
+
+	.toc-link {
+		font-family: var(--font-mono);
+		font-size: var(--fs-caption);
+		letter-spacing: var(--ls-tight-label);
+		text-decoration: none;
+		color: var(--color-text-secondary);
+		white-space: nowrap;
+	}
+
+	.toc-link:hover {
+		color: var(--color-accent);
+	}
+
+	.toc-arrow {
+		color: var(--color-text-muted);
+		font-size: var(--fs-caption);
 	}
 
 	.about-body p {
@@ -288,6 +399,100 @@ const tropicalFloralTile = await getImage({ src: tropicalFloral, width: 360 });
 		margin-bottom: var(--space-5-5);
 	}
 
+	.about-section h2.principles-heading,
+	.about-section h2.approaches-heading {
+		font-size: var(--fs-display);
+		line-height: var(--lh-article-title);
+	}
+
+	.principles-rows {
+		margin-top: var(--space-8);
+	}
+
+	.principles-row {
+		display: grid;
+		grid-template-columns: 96px 1fr;
+		gap: var(--space-8);
+		padding: var(--space-6) 0;
+		border-top: var(--border-hairline) solid var(--color-border);
+	}
+
+	.principles-row:last-child {
+		border-bottom: var(--border-hairline) solid var(--color-border);
+	}
+
+	.about-section p.principles-row-number {
+		font-size: var(--fs-h1);
+		font-weight: var(--fw-medium);
+		color: var(--color-accent);
+		margin: 0;
+	}
+
+	.about-section p.principles-row-title {
+		font-size: var(--fs-tagline);
+		font-weight: var(--fw-medium);
+		color: var(--color-text-primary);
+		margin: 0 0 var(--space-3);
+	}
+
+	.about-section p.principles-row-body {
+		font-size: var(--fs-prose-body);
+		color: var(--color-text-secondary);
+		margin: 0;
+	}
+
+	.approaches-rows {
+		margin-top: var(--space-8);
+	}
+
+	.approaches-row {
+		display: grid;
+		grid-template-columns: 96px 1fr;
+		gap: var(--space-8);
+		padding: var(--space-6) 0;
+		border-top: var(--border-hairline) solid var(--color-border);
+	}
+
+	.approaches-row:last-child {
+		border-bottom: var(--border-hairline) solid var(--color-border);
+	}
+
+	.about-section p.approaches-row-number {
+		font-family: var(--font-mono);
+		font-size: var(--fs-caption);
+		color: var(--color-accent);
+		margin: 0;
+	}
+
+	.about-section p.approaches-row-title {
+		font-size: var(--fs-tagline);
+		font-weight: var(--fw-medium);
+		color: var(--color-text-primary);
+		margin: 0 0 var(--space-3);
+	}
+
+	.about-section p.approaches-row-body {
+		font-size: var(--fs-prose-body);
+		color: var(--color-text-secondary);
+		margin: 0;
+	}
+
+	@media (max-width: 600px) {
+		.approaches-row {
+			grid-template-columns: 56px 1fr;
+			gap: var(--space-5);
+		}
+
+		.principles-row {
+			grid-template-columns: 56px 1fr;
+			gap: var(--space-5);
+		}
+
+		.about-section p.principles-row-number {
+			font-size: var(--fs-tagline);
+		}
+	}
+
 	.about-section p {
 		font-size: var(--fs-prose-body);
 		color: var(--color-text-secondary);
@@ -298,25 +503,6 @@ const tropicalFloralTile = await getImage({ src: tropicalFloral, width: 360 });
 		margin-bottom: 0;
 	}
 
-	.principles-list {
-		margin: 0;
-		padding: 0;
-		list-style: none;
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-3);
-	}
-
-	.principles-list li {
-		font-size: var(--fs-prose-body);
-		color: var(--color-text-secondary);
-	}
-
-	.principles-list strong {
-		color: var(--color-text-primary);
-		font-weight: var(--fw-medium);
-	}
-
 	.accreditation {
 		margin-top: var(--space-12);
 		padding-top: var(--space-10);
@@ -324,9 +510,31 @@ const tropicalFloralTile = await getImage({ src: tropicalFloral, width: 360 });
 	}
 
 	.accreditation h2 {
-		font-size: var(--fs-tagline);
 		font-weight: var(--fw-medium);
 		margin-bottom: var(--space-8);
+	}
+
+	.accreditation h2.accreditation-heading {
+		font-size: var(--fs-display);
+		line-height: var(--lh-article-title);
+	}
+
+	.credential-group {
+		margin-bottom: var(--space-10);
+	}
+
+	.credential-group:last-child {
+		margin-bottom: 0;
+	}
+
+	.credential-group-title {
+		font-family: var(--font-mono);
+		font-size: var(--fs-caption);
+		letter-spacing: var(--ls-label);
+		text-transform: uppercase;
+		color: var(--color-accent);
+		font-weight: var(--fw-medium);
+		margin: 0 0 var(--space-5);
 	}
 
 	.credential-list {
@@ -345,19 +553,12 @@ const tropicalFloralTile = await getImage({ src: tropicalFloral, width: 360 });
 		margin: 0;
 	}
 
-	.credential-org {
-		font-size: var(--fs-prose-body);
-		color: var(--color-text-secondary);
-		margin: var(--space-1) 0 0;
-	}
-
-	.credential-date {
+	.credential-date-inline {
 		font-family: var(--font-mono);
 		font-size: var(--fs-eyebrow);
 		letter-spacing: var(--ls-caps);
 		text-transform: uppercase;
 		color: var(--color-text-muted);
-		margin: var(--space-2) 0 0;
 	}
 
 	@media (max-width: 480px) {

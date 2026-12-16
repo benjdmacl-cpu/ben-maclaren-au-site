@@ -1,0 +1,83 @@
+---
+const columns = [
+	{
+		title: 'For Men',
+		body: "We're often taught not to show weakness, and our ability to feel can get shut down, leaving only anger and rage. Men often aren't given much space to talk about what's really going on. This is a place to be direct, practical, and figure out what's next.",
+	},
+	{
+		title: 'For Parents',
+		body: "It's hard being a parent — we all do our best, and they say it takes a village. I can be one of your supports, helping your child or youth, so you don't have to do and know everything alone.",
+	},
+	{
+		title: 'For the different and the lost',
+		body: "Maybe nothing's technically wrong, but you don't know where you're headed. We can work out what matters to you and what to do next.",
+	},
+];
+---
+
+<section class="for-you">
+	<div class="wrap">
+		<h2>Who this is for</h2>
+		<p class="for-you-subtitle">
+			People of all cultures and genders are welcome in counselling — these are just the groups I
+			see most often.
+		</p>
+		<div class="for-you-grid">
+			{
+				columns.map((column) => (
+					<div class="for-you-item">
+						<h3 class="for-you-item-title">{column.title}</h3>
+						<p class="for-you-item-body">{column.body}</p>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.for-you {
+		padding: var(--space-20) 0;
+		background: var(--color-bg-page);
+		border-top: var(--border-hairline) solid var(--color-border);
+	}
+
+	.for-you h2 {
+		font-size: var(--fs-display);
+		line-height: var(--lh-article-title);
+		font-weight: var(--fw-medium);
+		margin-bottom: var(--space-4);
+	}
+
+	.for-you-subtitle {
+		font-size: var(--fs-prose-body);
+		color: var(--color-text-secondary);
+		max-width: 560px;
+		margin: 0 0 var(--space-10);
+	}
+
+	.for-you-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: var(--space-8) var(--space-10);
+	}
+
+	.for-you-item-title {
+		font-size: var(--fs-prose-body);
+		font-weight: var(--fw-medium);
+		color: var(--color-text-primary);
+		margin: 0 0 var(--space-2);
+	}
+
+	.for-you-item-body {
+		font-size: var(--fs-prose-body);
+		color: var(--color-text-secondary);
+		margin: 0;
+	}
+
+	@media (max-width: 600px) {
+		.for-you-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

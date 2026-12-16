@@ -1,6 +1,22 @@
 ---
-import { getImage } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import scallopPattern from '../assets/counselling-room/scallop-pattern.png';
+// Stock placeholder photos — not Ben's actual room. Not his copyright either;
+// see the credit line rendered below the grid. Replace each with a real room
+// photo (and drop the credit line) once they exist.
+import gallery1 from '../assets/counselling-room/gallery-1.png';
+import gallery2 from '../assets/counselling-room/gallery-2.png';
+import gallery3 from '../assets/counselling-room/gallery-3.png';
+
+const placeholders = [
+	{ src: gallery1, label: 'Session room, wide view', width: 640, height: 309 },
+	{ src: gallery2, label: 'Seating close-up', width: 480, height: 606 },
+	{ src: gallery3, label: 'Window / natural light', width: 480, height: 640 },
+];
+
+// Hidden until real photos of the Turner room exist — flip this back on
+// (and swap the placeholder imports above) once they do.
+const showGallery = false;
 
 // Rendered as a tiled CSS background (the source art is a seamless pattern),
 // so it's optimized to a small tile size via getImage() rather than
@@ -13,12 +29,11 @@ const scallopPatternTile = await getImage({ src: scallopPattern, width: 280 });
 	<div class="wrap">
 		<div class="counselling-room-grid">
 			<div class="counselling-room-text">
-				<span class="room-status-pill">Room opening February</span>
+				<span class="room-status-pill">In-person sessions in Turner</span>
 				<h2>Let's get started</h2>
 				<p class="counselling-room-intro">
-					Right now, all sessions are via telehealth — video or phone — so we can work together
-					wherever you are. I'm setting up a counselling room and expect to offer in-person
-					sessions from February.
+					I now have a counselling room available in Turner, so we can meet in person, or
+					continue via telehealth — video or phone — wherever you are.
 				</p>
 			</div>
 			<div class="counselling-room-cta">
@@ -28,6 +43,23 @@ const scallopPatternTile = await getImage({ src: scallopPattern, width: 280 });
 				<p class="video-call-note">A free online phone call to ask questions</p>
 			</div>
 		</div>
+		{
+			showGallery && (
+				<Fragment>
+					<div class="gallery-grid">
+						{placeholders.map((photo, i) => (
+							<div class={`gallery-item ${i === 0 ? 'gallery-item-wide' : ''}`} style={`aspect-ratio: ${photo.width} / ${photo.height}`}>
+								<Image src={photo.src} alt={`Placeholder — ${photo.label}`} width={photo.width} height={photo.height} />
+							</div>
+						))}
+					</div>
+					<p class="gallery-credit">
+						Placeholder photos only, not of Ben's actual practice — courtesy of Andrea Szasz,
+						Psychotherapist in Bondi Junction, Sydney, Australia.
+					</p>
+				</Fragment>
+			)
+		}
 	</div>
 </section>
 
@@ -59,6 +91,38 @@ const scallopPatternTile = await getImage({ src: scallopPattern, width: 280 });
 		grid-template-columns: 1fr auto;
 		align-items: center;
 		gap: var(--space-10);
+		margin-bottom: var(--space-10);
+	}
+
+	.gallery-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: var(--space-6);
+	}
+
+	.gallery-item {
+		overflow: hidden;
+		background: var(--color-bg-card);
+		border: var(--border-hairline) dashed var(--color-border);
+		border-radius: var(--radius-card);
+	}
+
+	.gallery-item :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+
+	.gallery-item-wide {
+		grid-column: 1 / -1;
+	}
+
+	.gallery-credit {
+		font-family: var(--font-mono);
+		font-size: var(--fs-caption);
+		color: var(--color-text-muted);
+		margin: var(--space-4) 0 0;
 	}
 
 	.room-status-pill {
