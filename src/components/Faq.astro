@@ -87,15 +87,15 @@ const faqs = (await getCollection('faqs')).sort((a, b) => {
 	}
 
 	.faq-list {
-		max-width: 680px;
+		max-width: 960px;
+		column-count: 2;
+		column-gap: var(--space-10);
+		border-top: var(--border-hairline) solid var(--color-border);
 	}
 
 	.faq-item {
+		break-inside: avoid;
 		border-bottom: var(--border-hairline) solid var(--color-border);
-	}
-
-	.faq-item:first-child {
-		border-top: var(--border-hairline) solid var(--color-border);
 	}
 
 	.faq-question-wrap {
@@ -192,6 +192,12 @@ const faqs = (await getCollection('faqs')).sort((a, b) => {
 		color: var(--color-text-body);
 		padding: 0 var(--space-7-5) var(--space-4) 0;
 		margin: 0;
+	}
+
+	@media (max-width: 820px) {
+		.faq-list {
+			column-count: 1;
+		}
 	}
 
 	@media (max-width: 600px) {

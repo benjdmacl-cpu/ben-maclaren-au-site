@@ -1,5 +1,8 @@
 ---
 import Contact from '../components/Contact.astro';
+// CounsellingProcess ("How it works" timeline) hidden for now — reactivate
+// later by restoring the import and usage below.
+// import CounsellingProcess from '../components/CounsellingProcess.astro';
 import CounsellingRoom from '../components/CounsellingRoom.astro';
 // Events hidden for now — reactivate later by restoring the import
 // and usage below. The Events component and content are untouched.
@@ -31,6 +34,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	<ForYou />
 	<Meet />
 	<NeuroAffirming />
+	<!-- <CounsellingProcess /> -->
 	<!-- <Events /> -->
 	<CounsellingRoom />
 	<!-- <JournalPicks /> -->
@@ -41,6 +45,6 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	/> -->
 	<!-- <ClearStructure /> -->
 	<!-- <JournalTeaser /> -->
-	<Faq />
 	<Contact />
+	<Faq />
 </Layout>

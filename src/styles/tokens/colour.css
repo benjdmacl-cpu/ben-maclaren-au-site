@@ -25,10 +25,11 @@
 	/* Accent */
 	--color-accent: var(--terracotta-deep); /* the contrast-safe tone used for
 	                        any accent text (kickers, tags, CTAs, hovers) */
-	--color-accent-link: var(--terracotta); /* added — the lighter resting
-	                        tone used only by underlined inline links and
-	                        decorative accents; see contrast flag in rollout
-	                        notes */
+	--color-accent-link: var(--terracotta-deep); /* the contrast-safe tone
+	                        used by underlined inline links and decorative
+	                        accents. Previously aliased the lighter
+	                        --terracotta, which failed WCAG AA (3.78:1) for
+	                        body-size link text */
 	--color-accent-solid: var(--terracotta); /* added — homepage solid-fill
 	                        CTA backgrounds (Nav/Hero buttons). Same raw value
 	                        as --color-accent-link today, but a distinct role
