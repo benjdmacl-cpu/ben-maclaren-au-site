@@ -1,14 +1,11 @@
 ---
-// Real booking link, already used by the Nav/Hero CTAs — reused here
-// rather than a separate placeholder constant.
 import { getImage } from 'astro:assets';
 import scallopPattern from '../assets/counselling-room/scallop-pattern.png';
+import { BOOKING_URL, BOOKING_EMBED_URL } from '../consts';
 
 // Same tiled background as the "Where we meet" (CounsellingRoom) section,
 // for one consistent pattern across the page.
 const scallopPatternTile = await getImage({ src: scallopPattern, width: 280 });
-
-const BOOKING_URL = 'https://www.halaxy.com/book/benjamin-maclaren/counsellor/1780895/1362507';
 ---
 
 <section class="contact" id="contact">
@@ -27,14 +24,18 @@ const BOOKING_URL = 'https://www.halaxy.com/book/benjamin-maclaren/counsellor/17
 					We'll talk about what's bringing you here, and you can get a sense of my approach before
 					deciding anything.
 				</p>
-				<a
+				<button
+					type="button"
 					class="btn-primary"
-					href={BOOKING_URL}
-					target="_blank"
-					rel="noopener noreferrer"
-					data-goatcounter-click="contact-book">Book an intro call</a
+					id="open-booking-modal"
+					data-goatcounter-click="contact-book">Book an intro call</button
 				>
 				<p class="contact-tertiary" id="contact-tertiary"></p>
+				<p class="contact-tertiary">
+					Or email: <a href="mailto:ben@benmaclaren.com.au" data-goatcounter-click="contact-email"
+						>ben@benmaclaren.com.au</a
+					>
+				</p>
 			</div>
 
 			<div class="contact-form-col">
@@ -91,6 +92,22 @@ const BOOKING_URL = 'https://www.halaxy.com/book/benjamin-maclaren/counsellor/17
 		</div>
 	</div>
 </section>
+
+<div class="booking-modal-overlay" role="dialog" aria-modal="true" aria-label="Book an intro call">
+	<div class="booking-modal">
+		<button type="button" class="booking-modal-close" aria-label="Close">&times;</button>
+		<iframe
+			class="booking-modal-iframe"
+			data-src={BOOKING_EMBED_URL}
+			title="Book an intro call — Google Calendar scheduling"
+		></iframe>
+		<p class="booking-modal-fallback">
+			Trouble loading? <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer"
+				>Open the scheduling page in a new tab</a
+			>.
+		</p>
+	</div>
+</div>
 
 <style>
 	.contact {
@@ -159,6 +176,12 @@ const BOOKING_URL = 'https://www.halaxy.com/book/benjamin-maclaren/counsellor/17
 		border-radius: var(--radius-sm);
 		transition: background 0.15s ease;
 		margin: var(--space-2) 0 var(--space-8);
+		cursor: pointer;
+	}
+
+	.btn-primary:focus-visible {
+		outline: var(--border-strong) solid var(--color-accent);
+		outline-offset: var(--space-1);
 	}
 
 	.btn-primary:hover {
@@ -301,6 +324,100 @@ const BOOKING_URL = 'https://www.halaxy.com/book/benjamin-maclaren/counsellor/17
 			gap: var(--space-12); /* brief-specified 3rem, which is exactly --space-12 */
 		}
 	}
+
+	.booking-modal-overlay {
+		display: none;
+		position: fixed;
+		inset: 0;
+		z-index: 100;
+		align-items: center;
+		justify-content: center;
+		overflow-y: auto;
+		padding: var(--space-6);
+		background: rgba(30, 24, 18, 0.9);
+	}
+
+	.booking-modal-overlay.is-open {
+		display: flex;
+	}
+
+	.booking-modal {
+		position: relative;
+		width: 100%;
+		max-width: 600px;
+		margin: auto;
+		background: var(--color-bg-page);
+		border-radius: var(--radius-card);
+		padding: var(--space-8);
+	}
+
+	.booking-modal-iframe {
+		display: block;
+		width: 100%;
+		height: 70vh;
+		max-height: 600px;
+		border: 0;
+	}
+
+	.booking-modal-fallback {
+		font-family: var(--font-mono);
+		font-size: var(--fs-caption);
+		color: var(--color-text-secondary);
+		text-align: center;
+		margin: var(--space-4) 0 0;
+	}
+
+	.booking-modal-fallback a {
+		color: var(--color-accent-link);
+		text-decoration: underline;
+	}
+
+	.booking-modal-fallback a:hover {
+		color: var(--color-accent);
+	}
+
+	.booking-modal-close {
+		position: absolute;
+		top: calc(-1 * var(--space-5));
+		right: calc(-1 * var(--space-5));
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		border-radius: 50%;
+		font-size: 1.5rem;
+		line-height: 1;
+		color: var(--color-on-accent);
+		background: rgba(255, 255, 255, 0.12);
+		border: var(--border-hairline) solid rgba(255, 255, 255, 0.4);
+		cursor: pointer;
+		transition:
+			background 0.15s ease,
+			transform 0.15s ease;
+	}
+
+	.booking-modal-close:hover {
+		background: rgba(255, 255, 255, 0.24);
+		transform: scale(1.06);
+	}
+
+	.booking-modal-close:focus-visible {
+		outline: var(--border-strong) solid var(--color-accent);
+		outline-offset: var(--space-1);
+	}
+
+	@media (max-width: 600px) {
+		.booking-modal {
+			padding: var(--space-6) var(--space-5);
+		}
+
+		.booking-modal-close {
+			top: var(--space-3);
+			right: var(--space-3);
+			background: rgba(0, 0, 0, 0.3);
+		}
+	}
 </style>
 
 <script>
@@ -317,6 +434,51 @@ const BOOKING_URL = 'https://www.halaxy.com/book/benjamin-maclaren/counsellor/17
 		const message =
 			"Hi Ben, I found your site and I'm thinking about counselling. Would love to have a chat when you're free.";
 		tertiaryEl.innerHTML = `Or <a href="sms:${number}?body=${encodeURIComponent(message)}" data-goatcounter-click="contact-text">text</a> or <a href="tel:${number}" data-goatcounter-click="contact-call">call</a>: ${display}`;
+	}
+
+	const openBookingBtn = document.getElementById('open-booking-modal');
+	const bookingOverlay = document.querySelector<HTMLElement>('.booking-modal-overlay');
+	const bookingCloseBtn = document.querySelector<HTMLButtonElement>('.booking-modal-close');
+	const bookingIframe = document.querySelector<HTMLIFrameElement>('.booking-modal-iframe');
+
+	if (openBookingBtn && bookingOverlay && bookingCloseBtn && bookingIframe) {
+		const openBookingModal = () => {
+			if (!bookingIframe.src) {
+				const src = bookingIframe.dataset.src;
+				if (src) bookingIframe.src = src;
+			}
+			bookingOverlay.classList.add('is-open');
+			document.body.style.overflow = 'hidden';
+			bookingCloseBtn.focus();
+		};
+
+		const closeBookingModal = () => {
+			bookingOverlay.classList.remove('is-open');
+			document.body.style.overflow = '';
+			openBookingBtn.focus();
+		};
+
+		openBookingBtn.addEventListener('click', openBookingModal);
+		bookingCloseBtn.addEventListener('click', closeBookingModal);
+
+		bookingOverlay.addEventListener('click', (e) => {
+			if (e.target === bookingOverlay) closeBookingModal();
+		});
+
+		document.addEventListener('keydown', (e) => {
+			if (!bookingOverlay.classList.contains('is-open')) return;
+			if (e.key === 'Escape') closeBookingModal();
+
+			if (e.key === 'Tab') {
+				if (e.shiftKey && document.activeElement === bookingCloseBtn) {
+					e.preventDefault();
+					bookingIframe.focus();
+				} else if (!e.shiftKey && document.activeElement === bookingIframe) {
+					e.preventDefault();
+					bookingCloseBtn.focus();
+				}
+			}
+		});
 	}
 
 	const form = document.getElementById('contact-form');

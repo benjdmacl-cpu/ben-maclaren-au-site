@@ -48,11 +48,6 @@ const workOnCards = [
 			}
 		</div>
 
-		<div class="specialties-bar">
-			<span class="specialties-label">You might also have</span>
-			<span class="specialties-items">Anxiety · Depression · ADHD · Autism · BPD · PTSD · C-PTSD</span>
-		</div>
-
 		<h2 class="why-work-on-heading">You might be wanting to</h2>
 		<div class="why-grid">
 			{
@@ -115,37 +110,4 @@ const workOnCards = [
 		}
 	}
 
-	.specialties-bar {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		gap: var(--space-4);
-		margin: var(--space-14) 0 0;
-		padding: var(--space-5) 0;
-		border-top: var(--border-hairline) solid var(--color-border);
-		border-bottom: var(--border-hairline) solid var(--color-border);
-	}
-
-	.specialties-label {
-		font-family: var(--font-mono);
-		font-size: var(--fs-caption);
-		letter-spacing: var(--ls-wide-label);
-		text-transform: uppercase;
-		color: var(--color-accent);
-		font-weight: var(--fw-medium);
-	}
-
-	.specialties-items {
-		font-family: var(--font-mono);
-		font-size: var(--fs-tagline);
-		letter-spacing: var(--ls-tight-label);
-		color: var(--color-text-primary);
-		font-weight: var(--fw-regular);
-	}
-
-	@media (max-width: 600px) {
-		.specialties-items {
-			font-size: var(--fs-prose-body);
-		}
-	}
 </style>
